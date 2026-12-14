@@ -1,0 +1,123 @@
+/* Pelican · all rules scoped to the extension */
+:is(#pelican-bar,#pelican-panel,#pelican-entry) {
+    --p-fg:var(--SmartThemeBodyColor,#e8edf1);
+    --p-bg:var(--SmartThemeBlurTintColor,#20252e);
+    --p-line:color-mix(in srgb,var(--p-fg) 15%,transparent);
+    --p-sub:color-mix(in srgb,var(--p-fg) 70%,transparent);
+    --p-wash:color-mix(in srgb,var(--p-fg) 6%,transparent);
+    --p-accent:#70dfc5; --p-ink:#103e37;
+    color:var(--p-fg); font-family:inherit; font-size:14px;
+    line-height:1.5; text-shadow:none; box-sizing:border-box;
+}
+:is(#pelican-bar,#pelican-panel,#pelican-entry) * {box-sizing:border-box; text-shadow:none; min-width:0;}
+:is(#pelican-bar,#pelican-panel,#pelican-entry) [hidden] {display:none !important}
+:is(#pelican-bar,#pelican-panel,#pelican-entry) button {
+    font:inherit; color:inherit; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    cursor:pointer; padding:7px 12px; border:1px solid var(--p-line); background:var(--p-wash);
+    border-radius:10px; line-height:1.4; margin:0; white-space:nowrap; min-height:34px;
+}
+:is(#pelican-bar,#pelican-panel,#pelican-entry) button:hover {background:color-mix(in srgb,var(--p-fg) 13%,transparent)}
+:is(#pelican-bar,#pelican-panel,#pelican-entry) button.main {background:var(--p-accent);color:var(--p-ink);font-weight:bold;border-color:transparent}
+:is(#pelican-bar,#pelican-panel,#pelican-entry) button.main:hover {background:#9df2dd}
+:is(#pelican-bar,#pelican-panel,#pelican-entry) button:disabled {cursor:default;opacity:.48}
+:is(#pelican-bar,#pelican-panel,#pelican-entry) button.plain {background:transparent;border-color:transparent;padding:5px 7px}
+:is(#pelican-bar,#pelican-panel,#pelican-entry) button.danger {border-color:#eb917f88;color:color-mix(in srgb,#ef856a 62%,var(--p-fg))}
+:is(#pelican-bar,#pelican-panel,#pelican-entry) :focus-visible {outline:2px solid #36af98;outline-offset:2px}
+:is(#pelican-bar,#pelican-panel,#pelican-entry) svg {width:28px;height:28px;flex:none;display:block}
+#pelican-entry {display:flex;align-items:center;justify-content:space-between;padding:8px 4px;gap:8px}
+#pelican-entry strong,#pelican-panel strong,#pelican-bar strong {display:inline-flex;align-items:center;gap:7px}
+#pelican-bar {width:100%;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding:4px 7px;flex-shrink:0;white-space:normal}
+#pelican-bar.folded {padding:0 6px}
+#pelican-bar.folded .p-controls,#pelican-bar.folded .p-why {display:none}
+#pelican-bar .p-status {display:flex;align-items:center;gap:7px;flex:1;overflow:hidden}
+#pelican-bar .p-label {font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pelican-bar .p-dot {width:7px;height:7px;flex:none;border-radius:50%;background:var(--p-sub)}
+#pelican-bar[data-tone="live"] .p-dot {background:#37c9a6;box-shadow:0 0 0 4px #37c9a61a}
+#pelican-bar[data-tone="wait"] .p-dot {background:#fba877}
+#pelican-bar .p-controls {display:flex;align-items:center;flex-wrap:wrap;gap:4px;}
+#pelican-bar .p-why {width:100%;font-size:13px;padding:1px 6px;overflow-wrap:anywhere}
+#pelican-bar button {padding:5px 9px;font-size:13px; min-height:31px}
+#pelican-bar button[data-act=fold] {font-weight:700;gap:4px}
+#pelican-bar svg {width:23px;height:23px}
+.pelican-badge {display:inline-flex;margin:0 5px;align-items:center;background:#70dfc526;color:inherit;border:1px solid #70dfc558;font-size:11px;line-height:1.5;padding:0 5px;border-radius:6px;font-weight:500;text-shadow:none}
+#pelican-panel {
+    position:fixed; inset:0; z-index:32000; padding:0; margin:auto;
+    width:min(880px,95vw); height:min(762px,92dvh);max-height:95dvh;max-width:100vw;
+    background:linear-gradient(var(--p-bg),var(--p-bg)),#21262c;
+    border:1px solid var(--p-line); border-radius:21px; overflow:hidden;
+    box-shadow:0 22px 90px #0006;
+}
+#pelican-panel[open] {display:flex;flex-direction:column}
+#pelican-panel::backdrop {background:#080f1799;backdrop-filter:blur(5px)}
+#pelican-panel header,#pelican-panel footer {display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;flex-shrink:0}
+#pelican-panel header {border-bottom:1px solid var(--p-line)}
+#pelican-panel header strong {font-size:18px}
+#pelican-panel header small {letter-spacing:2px;font-size:10px;color:var(--p-sub)}
+#pelican-panel header .pel-close {font-size:22px;padding:2px 11px}
+#pelican-panel .p-column {display:flex;flex:1;min-height:0}
+#pelican-panel nav {flex:0 0 163px;display:flex;flex-direction:column;gap:5px;padding:18px 12px;overflow:auto;border-right:1px solid var(--p-line)}
+#pelican-panel nav button {border:0;justify-content:flex-start;gap:10px;padding:10px 14px;background:transparent;color:var(--p-sub)}
+#pelican-panel nav button:hover {background:var(--p-wash)}
+#pelican-panel nav button.selected {background:#64dcc523;color:var(--p-fg);font-weight:bold}
+#pelican-panel nav button i {width:17px; text-align:center;font-size:13px}
+#pelican-panel nav button.selected i {color:color-mix(in srgb,#26b49a 72%,var(--p-fg))}
+#pelican-panel .p-content {flex:1;overflow:auto;overscroll-behavior:contain;padding:22px 26px 28px;scrollbar-gutter:stable}
+#pelican-panel h2 {display:block;font-size:21px;margin:0 0 5px;font-weight:700;border:none;line-height:1.4}
+#pelican-panel h3 {font-size:15px;font-weight:650;margin:19px 0 8px;border:0}
+#pelican-panel p {margin:3px 0 12px;font-size:13px;color:var(--p-sub);overflow-wrap:anywhere}
+#pelican-panel .p-row {display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:9px 0}
+#pelican-panel .p-row > :is(select,input:not([type=checkbox])) {flex:1 1 125px}
+#pelican-panel .p-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 15px;margin:13px 0}
+#pelican-panel .p-field {display:flex;flex-direction:column;gap:5px;cursor:default;font-size:13px;padding:0;margin:0}
+#pelican-panel :is(select,input:not([type=checkbox]),textarea) {
+    display:block;width:100%;padding:9px 10px;border-radius:9px;background:var(--p-wash);color:var(--p-fg);
+    border:1px solid var(--p-line);font:inherit;font-size:14px;line-height:1.55;margin:0;flex-shrink:0;
+}
+#pelican-panel select {height:auto;appearance:auto;cursor:pointer}
+#pelican-panel option {background:var(--p-bg);color:var(--p-fg)}
+#pelican-panel input::placeholder,#pelican-panel textarea::placeholder {color:var(--p-sub)}
+#pelican-panel textarea {resize:vertical;min-height:56px;max-height:55dvh;field-sizing:fixed;}
+#pelican-panel .p-check {display:inline-flex;align-items:center;gap:7px;margin:6px 0;cursor:pointer;font-size:13px}
+#pelican-panel input[type=checkbox] {appearance:auto;margin:0;width:16px;height:16px;accent-color:#27a98d;cursor:pointer}
+#pelican-panel .p-card {margin:13px 0;padding:14px 16px;border-radius:12px;border:1px solid var(--p-line);background:var(--p-wash);overflow-wrap:anywhere}
+#pelican-panel .p-card p:last-child {margin-bottom:0}
+#pelican-panel .p-card.highlight {background:linear-gradient(120deg,#70dfc51d,transparent);border-color:#55c9aa55}
+#pelican-panel .p-card b {font-size:17px;display:block;margin:1px 0 5px}
+#pelican-panel .p-wide {grid-column:1/-1}
+#pelican-panel .p-copy {max-height:42dvh;overflow:auto;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+#pelican-panel footer {border-top:1px solid var(--p-line);min-height:62px}
+#pelican-panel .p-feedback {font-size:13px;color:var(--p-sub);overflow-wrap:anywhere;max-height:70px;overflow:auto}
+#pelican-panel .p-feedback.err {color:color-mix(in srgb,#ff805e 60%,var(--p-fg))}
+#pelican-panel footer .p-actions {display:flex;gap:8px;flex-shrink:0}
+#pelican-panel .p-choice {display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
+#pelican-panel .p-choice button {flex-direction:column;align-items:flex-start;white-space:normal;text-align:left;padding:12px;gap:3px}
+#pelican-panel .p-choice button small {font-size:12px;color:var(--p-sub)}
+#pelican-panel .p-choice .chosen {border-color:#51cba8;background:#70dfc516}
+#pelican-panel .p-choice b {font-size:15px}
+@media (min-width:920px) {
+    #pelican-panel .p-choice:has(button:nth-child(4)) {grid-template-columns:repeat(4,minmax(0,1fr))}
+    #pelican-panel .p-choice button {padding:14px 12px;gap:5px}
+}
+@media (max-width:680px) {
+    #pelican-panel {border-radius:0;width:100vw;height:100dvh;max-height:100dvh;border:none;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+    #pelican-panel header,#pelican-panel footer {padding:9px 12px;gap:7px}
+    #pelican-panel .p-column {flex-direction:column}
+    #pelican-panel nav {flex:0 0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px;gap:3px;border:0;border-bottom:1px solid var(--p-line)}
+    #pelican-panel nav button {justify-content:center;padding:6px 1px;gap:3px;min-height:34px;font-size:13px}
+    #pelican-panel nav button i {display:none}
+    #pelican-panel .p-content {padding:16px 13px 25px}
+    #pelican-panel .p-grid {gap:9px}
+    #pelican-panel .p-choice button {padding:10px}
+    #pelican-panel button {min-height:40px;padding:8px 10px}
+    #pelican-panel .p-card {padding:12px}
+    #pelican-panel .p-grid.p-text {grid-template-columns:1fr}
+    #pelican-bar {gap:1px 4px}
+    #pelican-bar .p-controls {order:2;width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+    #pelican-bar .p-why {order:3}
+    #pelican-bar .p-controls button {padding:5px 2px;min-height:35px}
+}
+@media (max-height:520px) and (max-width:680px) {
+    #pelican-panel nav {display:flex;flex-direction:row;overflow:auto}
+    #pelican-panel nav button {padding:4px 10px;flex:none}
+    #pelican-panel header, #pelican-panel footer {padding-block:3px;min-height:40px}
+}

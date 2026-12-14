@@ -1,0 +1,16 @@
+{
+  "format": "pelican/actor",
+  "template": {
+    "name": "自然扮演",
+    "value": {
+      "character": "沿用当前 Persona 的性格和经历",
+      "principle": "",
+      "goal": "",
+      "task": "",
+      "limit": "",
+      "voice": "贴近玩家之前的语气",
+      "approach": "根据眼前情境自然回应，适时主动行动。",
+      "narration": "第一人称 · 动作加对话"
+    }
+  }
+}

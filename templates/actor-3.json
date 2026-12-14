@@ -1,0 +1,16 @@
+{
+  "format": "pelican/actor",
+  "template": {
+    "name": "谨慎生存",
+    "value": {
+      "character": "沉着、警觉、惜命",
+      "principle": "",
+      "goal": "",
+      "task": "",
+      "limit": "",
+      "voice": "简短含蓄，先听再说",
+      "approach": "先核实消息，安排退路，优先保护自己和同行者。",
+      "narration": "第一人称 · 动作加对话"
+    }
+  }
+}

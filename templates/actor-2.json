@@ -1,0 +1,16 @@
+{
+  "format": "pelican/actor",
+  "template": {
+    "name": "积极进取",
+    "value": {
+      "character": "好奇、果断、乐于尝试",
+      "principle": "",
+      "goal": "",
+      "task": "",
+      "limit": "",
+      "voice": "直接明快",
+      "approach": "主动寻找线索、争取机会，愿意承担适度风险。",
+      "narration": "第一人称 · 动作加对话"
+    }
+  }
+}
